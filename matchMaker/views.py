@@ -679,14 +679,12 @@ def TournamentList(request, id=1):
     pageNumber = request.GET.get('page') or 1
     tournamentList = Tournament.objects.exclude(status=Tournament.Status.COMPLETED).order_by('id')
     paginator = Paginator(tournamentList, 10)
-
     try:
         page = paginator.get_page(pageNumber)
     except PageNotAnInteger:
         page = paginator.get_page(1)
     except EmptyPage:
         page = paginator.get_page(paginator.num_pages)
-
     return render(request, 'tournamentList.html', {'page':page, 'list_title': 'Current Tournaments'})
 
 @never_cache

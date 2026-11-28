@@ -31,6 +31,7 @@ Purpose: Code for viewing list of tournaments
                 <th>Tournament</th>
                  <th>Game</th>
                 <th>Status</th>
+                <th>Type</th>
                 <th>Players</th>
             </tr>
         </thead>
@@ -40,6 +41,7 @@ Purpose: Code for viewing list of tournaments
                 <td><a href="/tournament/{{ entry.id }}/">{{ entry.name }}</a></td>
                 <td>{{ entry.game_title }}</td>
                 <td>{{ entry.status }}</td>
+                <td>{{ entry.get_format_display }}</td>
                 <td>{{ entry.current_participants }}/{{ entry.max_participants }}</td>
             </tr>
             {% empty %}
