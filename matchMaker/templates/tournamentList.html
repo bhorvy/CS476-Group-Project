@@ -40,12 +40,12 @@ Purpose: Code for viewing list of tournaments
             <tr>
                 <td><a href="/tournament/{{ entry.id }}/">{{ entry.name }}</a></td>
                 <td>{{ entry.game_title }}</td>
-                <td>{{ entry.status }}</td>
+                <td>{{ entry.get_status_display }}</td>
                 <td>{{ entry.get_format_display }}</td>
                 <td>{{ entry.current_participants }}/{{ entry.max_participants }}</td>
             </tr>
             {% empty %}
-            <tr><td colspan="4">No tournaments to display.</td></tr>
+            <tr><td colspan="5">No tournaments to display.</td></tr>
             {% endfor %}
         </tbody>
     </table>
