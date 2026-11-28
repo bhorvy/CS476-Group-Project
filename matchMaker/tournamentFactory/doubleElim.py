@@ -89,8 +89,7 @@ class DoubleElimination(AbstractTournament):
                         #If round is even, move the loser to the same side of the lower bracket.
                         (data["bracket"]["lower_bracket"][(roundId * 2) - 1][matchId]["players"][0]["player_id"]) = loserId
                 #Used to double-check the byes that got sent to the lower bracket.
-                if(roundId == 0):
-                    self.handleLowerByes()
+                
 
         else:
             #Put the winner of the last match of lower bracket (Loser's Finals) into second-last bracket (Grand Finals)
