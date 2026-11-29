@@ -566,25 +566,37 @@ def manageTournament(request, tid):
                 format = tournament.format
                 #Check if the tournament deletion or tournament initiation buttons
                 #   were pressed and handle their actions.
-                match format:
-                    case "SINGLE_ELIM":
-                        tournamentType = SingleElimination(tid)
-                    case "DOUBLE_ELIM":
-                        tournamentType = DoubleElimination(tid)
-                    case "POOLS":
-                        tournamentType = Pools(tid)
                 action = request.POST.get("action")
                 if(action == "delete_tournament"):
                     # Notify before deleting tournament
                     notify_tournament_updated(tournament, tournament.participants.all(),
                                               f"Tournament {tournament.name} was deleted.")
-                    tournamentType.deleteTournament()
+                    tournament.delete()
                     return HttpResponseRedirect(f'/tournament/') 
                 elif(action == "start_tournament"):
-                    tournamentType.startTournament()
-                    notify_tournament_updated(tournament, tournament.participants.all(),
-                                              f"Tournament {tournament.name} has started. Check the bracket for your first match.")
-                    return HttpResponseRedirect(f'/tournament/{tournament.id}/')
+                    player_ids = list(tournament.participants.values_list("id", flat=True))
+                    if not player_ids:
+                        form.add_error(None, "Add at least one participant before starting the tournament.")
+                    else:
+                        tournament.layout = TournamentCreate(
+                            tournament.name,
+                            tournament.description,
+                            player_ids,
+                            tournament.game_title,
+                            tournament.format,
+                        ).layout
+                        tournament.save(update_fields=["layout"])
+                        match format:
+                            case "SINGLE_ELIM":
+                                tournamentType = SingleElimination(tid)
+                            case "DOUBLE_ELIM":
+                                tournamentType = DoubleElimination(tid)
+                            case "POOLS":
+                                tournamentType = Pools(tid)
+                        tournamentType.startTournament()
+                        notify_tournament_updated(tournament, tournament.participants.all(),
+                                                  f"Tournament {tournament.name} has started. Check the bracket for your first match.")
+                        return HttpResponseRedirect(f'/tournament/{tournament.id}/')
                 #If those buttons were not press, the submit button was pressed instead.
                 #Handle the form as a result.
                 data = form.cleaned_data
